@@ -191,7 +191,12 @@ createServer(async (request, response) => {
     let scope = 'single';
     if (raw.trim()) {
       const parsed = JSON.parse(raw);
-      if (parsed?.scope === 'following') scope = 'following';
+      if (parsed?.scope !== undefined) {
+        if (parsed.scope !== 'single' && parsed.scope !== 'following') {
+          return send(response, 400, {code: 'INVALID_SCOPE', error: 'Phạm vi hủy không hợp lệ'});
+        }
+        scope = parsed.scope;
+      }
     }
 
     const existing = db

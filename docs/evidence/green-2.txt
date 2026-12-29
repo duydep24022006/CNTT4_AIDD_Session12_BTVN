@@ -1,0 +1,32 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (243.1995ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (14.0182ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (24.7863ms)
+✔ hai lịch liền kề đều được nhận (28.1316ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (25.0942ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (20.8167ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (71.4734ms)
+✔ hủy lịch không tồn tại trả 404 (3.8728ms)
+✔ từ chối hủy lịch đã bắt đầu trong quá khứ (409 ALREADY_STARTED) và giữ trạng thái booked (312.2549ms)
+✔ từ chối hủy lịch ngay tại phút bắt đầu (409 ALREADY_STARTED) (29.7604ms)
+✔ từ chối hủy lịch đã hủy trước đó (409 ALREADY_CANCELLED) (63.1666ms)
+✔ cho phép hủy lịch chưa bắt đầu (trước 1 phút) và mở lại khung giờ (36.5311ms)
+✔ giữ nguyên dữ liệu bản 0.1 và từ chối hủy lịch v0.1 đã bắt đầu (25.0832ms)
+✔ từ chối hủy chuỗi (following) khi buổi đầu đã bắt đầu và giữ nguyên các buổi còn lại (317.3887ms)
+✔ từ chối hủy chuỗi (following) khi buổi được chọn đã hủy trước đó và giữ nguyên buổi sau (46.5671ms)
+✔ cho phép hủy các buổi còn lại (following) từ buổi tương lai đang đặt, giữ nguyên buổi trước (61.0364ms)
+✔ từ chối scope hủy không hợp lệ (400 INVALID_SCOPE) và không hủy lịch (45.3906ms)
+✔ resolveCancelOutcome: xử lý lỗi 409 ALREADY_STARTED (đóng modal, hiện lỗi, không đổi danh sách) (1.8345ms)
+✔ resolveCancelOutcome: xử lý lỗi 409 ALREADY_CANCELLED (đóng modal, báo lỗi và đồng bộ lại danh sách) (0.2445ms)
+✔ resolveCancelOutcome và applyCancellationToList: xử lý hủy thành công (đóng modal, cập nhật đúng thẻ) (0.3306ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 685.7031

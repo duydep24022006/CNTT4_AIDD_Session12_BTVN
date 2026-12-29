@@ -1,10 +1,12 @@
 import {useCallback, useEffect, useState} from 'react';
+import {applyCancellationToList, resolveCancelOutcome} from './cancel-feedback.js';
 import {formatDateVN} from './date.js';
 
 export default function MyBookingsView() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [confirmTarget, setConfirmTarget] = useState(null);
   const [cancelling, setCancelling] = useState(false);
 
@@ -31,6 +33,7 @@ export default function MyBookingsView() {
     if (!confirmTarget) return;
     setCancelling(true);
     setError('');
+    setNotice('');
     try {
       const response = await fetch(`/api/bookings/${confirmTarget.id}/cancel`, {
         method: 'PATCH',
@@ -38,16 +41,25 @@ export default function MyBookingsView() {
         body: JSON.stringify({scope}),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Không thể hủy lịch');
-      const cancelledIds = new Set(
-        Array.isArray(result.cancelledIds) ? result.cancelledIds : [confirmTarget.id],
-      );
-      setBookings((prev) =>
-        prev.map((item) => (cancelledIds.has(item.id) ? {...item, status: 'cancelled'} : item)),
-      );
-      setConfirmTarget(null);
+      const outcome = resolveCancelOutcome(response.ok, result, confirmTarget.id);
+
+      if (outcome.shouldCloseModal) {
+        setConfirmTarget(null);
+      }
+
+      if (!outcome.ok) {
+        setError(outcome.message);
+        if (outcome.shouldReload) {
+          await loadBookings();
+        }
+        return;
+      }
+
+      setBookings((prev) => applyCancellationToList(prev, outcome.cancelledIds));
+      setNotice(outcome.message);
     } catch (err) {
-      setError(err.message);
+      setConfirmTarget(null);
+      setError(err.message || 'Không thể hủy lịch');
     } finally {
       setCancelling(false);
     }
@@ -57,7 +69,16 @@ export default function MyBookingsView() {
     <section className="page-section">
       <h1 className="page-title">Lịch của tôi</h1>
 
-      {error && <p className="feedback error">{error}</p>}
+      {error && (
+        <p className="feedback error" role="alert" style={{marginBottom: 16}}>
+          {error}
+        </p>
+      )}
+      {notice && (
+        <p className="feedback success" role="status" style={{marginBottom: 16}}>
+          {notice}
+        </p>
+      )}
 
       {loading ? (
         <p className="muted-text">Đang tải lịch đặt...</p>
@@ -85,7 +106,11 @@ export default function MyBookingsView() {
                     <button
                       type="button"
                       className="btn-cancel"
-                      onClick={() => setConfirmTarget(booking)}
+                      onClick={() => {
+                        setError('');
+                        setNotice('');
+                        setConfirmTarget(booking);
+                      }}
                     >
                       Hủy lịch
                     </button>
