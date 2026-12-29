@@ -1,0 +1,97 @@
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (292.2173ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.5418ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (23.4004ms)
+✔ hai lịch liền kề đều được nhận (36.0107ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (40.2687ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (22.2227ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (71.6274ms)
+✔ hủy lịch không tồn tại trả 404 (15.8026ms)
+✔ từ chối hủy lịch đã bắt đầu trong quá khứ (409 ALREADY_STARTED) và giữ trạng thái booked (315.9793ms)
+✔ từ chối hủy lịch ngay tại phút bắt đầu (409 ALREADY_STARTED) (40.0575ms)
+✔ từ chối hủy lịch đã hủy trước đó (409 ALREADY_CANCELLED) (61.8956ms)
+✔ cho phép hủy lịch chưa bắt đầu (trước 1 phút) và mở lại khung giờ (48.2089ms)
+✔ giữ nguyên dữ liệu bản 0.1 và từ chối hủy lịch v0.1 đã bắt đầu (43.6996ms)
+✔ từ chối hủy chuỗi (following) khi buổi đầu đã bắt đầu và giữ nguyên các buổi còn lại (332.1515ms)
+✔ từ chối hủy chuỗi (following) khi buổi được chọn đã hủy trước đó và giữ nguyên buổi sau (59.9713ms)
+✔ cho phép hủy các buổi còn lại (following) từ buổi tương lai đang đặt, giữ nguyên buổi trước (59.9858ms)
+✖ từ chối scope hủy không hợp lệ (400 INVALID_SCOPE) và không hủy lịch (41.6398ms)
+✖ resolveCancelOutcome: xử lý lỗi 409 ALREADY_STARTED (đóng modal, hiện lỗi, không đổi danh sách) (2.0344ms)
+✖ resolveCancelOutcome: xử lý lỗi 409 ALREADY_CANCELLED (đóng modal, báo lỗi và đồng bộ lại danh sách) (1.3503ms)
+✖ resolveCancelOutcome và applyCancellationToList: xử lý hủy thành công (đóng modal, cập nhật đúng thẻ) (1.2658ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 16
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 722.1007
+
+✖ failing tests:
+
+test at tests\cancel-series-and-ui.test.js:89:1
+✖ từ chối scope hủy không hợp lệ (400 INVALID_SCOPE) và không hủy lịch (41.6398ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Ag/homework-session-12/booking-app/tests/cancel-series-and-ui.test.js:101:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-series-and-ui.test.js:108:1
+✖ resolveCancelOutcome: xử lý lỗi 409 ALREADY_STARTED (đóng modal, hiện lỗi, không đổi danh sách) (2.0344ms)
+  AssertionError [ERR_ASSERTION]: Thiếu hàm resolveCancelOutcome trong src/cancel-feedback.js
+      at TestContext.<anonymous> (file:///D:/AI%20Ag/homework-session-12/booking-app/tests/cancel-series-and-ui.test.js:110:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\cancel-series-and-ui.test.js:126:1
+✖ resolveCancelOutcome: xử lý lỗi 409 ALREADY_CANCELLED (đóng modal, báo lỗi và đồng bộ lại danh sách) (1.3503ms)
+  AssertionError [ERR_ASSERTION]: Thiếu hàm resolveCancelOutcome trong src/cancel-feedback.js
+      at TestContext.<anonymous> (file:///D:/AI%20Ag/homework-session-12/booking-app/tests/cancel-series-and-ui.test.js:128:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\cancel-series-and-ui.test.js:144:1
+✖ resolveCancelOutcome và applyCancellationToList: xử lý hủy thành công (đóng modal, cập nhật đúng thẻ) (1.2658ms)
+  AssertionError [ERR_ASSERTION]: Thiếu hàm xử lý phản hồi hủy trong src/cancel-feedback.js
+      at TestContext.<anonymous> (file:///D:/AI%20Ag/homework-session-12/booking-app/tests/cancel-series-and-ui.test.js:146:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
